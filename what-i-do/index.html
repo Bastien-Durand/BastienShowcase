@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bastien Builds: what I do</title>
+<title>What I do · Bastien Builds</title>
+<meta name="description" content="Websites, Google and AI search, content and distribution, and automation for small businesses. One person, end to end. Sydney.">
+<link rel="canonical" href="https://bastienbuilds.com/what-i-do/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What I do · Bastien Builds">
+<meta property="og:description" content="Websites, search and systems that bring you the right clients. Tap the services you're interested in and get a plan.">
+<meta property="og:image" content="https://bastienbuilds.com/assets/og-v10.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bastienbuilds.com/what-i-do/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bastienbuilds.com/assets/og-v10.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every project starts with a free 30-minute call. After that you get a fixed-scope proposal, so you know the price before any work starts. Paying in full comes with a saving."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most websites launch within a few weeks of signing off the brief. Your proposal includes the exact dates for each step."}}, {"@type": "Question", "name": "Do I need to be technical?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most of my clients aren't. I explain everything in plain English, and you approve every change before it goes live."}}, {"@type": "Question", "name": "What do you need from me?", "acceptedAnswer": {"@type": "Answer", "text": "Your story, your photos or past work, and quick approvals at each step. I handle the rest."}}, {"@type": "Question", "name": "Do I own everything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your domain, code, accounts and content are all in your name. No lock-in."}}, {"@type": "Question", "name": "What is AI search, and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "People now ask ChatGPT, Gemini and Google's AI who to call. Those tools recommend businesses they can find clear, trustworthy facts about. I make sure that's you."}}]}</script>
+
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -115,6 +128,14 @@ h2 b{font-weight:600}
 .cta .contact{color:#9FB3A6;font-size:15px;margin-top:14px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.mark{display:none}.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:44px minmax(0,1fr) 64px;padding:22px 10px}.row h3{grid-column:2}.row p,.row ul{grid-column:2}.add{grid-column:3;grid-row:1/span 3}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline::before{display:none}.plan{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.big{grid-column:span 1}.why{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}}
 @media(max-width:560px){.timeline,.work{grid-template-columns:minmax(0,1fr)}}
+.faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.faqs details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.faqs summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);display:grid;place-items:center;font-size:18px}
+.faqs details[open] summary::after{content:"–";background:var(--green);color:#fff}
+.faqs p{margin:12px 0 0;color:var(--mute)}
+@media(max-width:760px){.faqs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -122,8 +143,8 @@ h2 b{font-weight:600}
 
 <header class="dark hero-band">
   <div class="wrap top">
-    <div class="brand"><svg width="46" height="23" style="color:#7FE0A8" aria-hidden="true"><use href="#logo"/></svg>Bastien Builds</div>
-    <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a></nav>
+    <a class="brand" href="/" style="color:inherit;text-decoration:none"><svg width="46" height="23" style="color:#7FE0A8" aria-hidden="true"><use href="#logo"/></svg>Bastien Builds</a>
+    <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#faq">FAQ</a><a href="/">Home</a></nav>
   </div>
   <div class="wrap hero">
     <div>
@@ -195,6 +216,10 @@ h2 b{font-weight:600}
       <div><h3>Built fast with AI</h3><p>Modern AI tools let me deliver in weeks what agencies quote in months, at a fraction of the cost.</p></div>
       <div><h3>You own everything</h3><p>Domain, code and accounts are in your name. No lock-in, no hostage websites.</p></div>
     </div>
+  </div></section>
+  <section id="faq" style="background:#E9EEE7"><div class="wrap">
+    <div class="head"><div><div class="lab mono">FAQ</div><h2>Before <b>you ask</b></h2></div><p>Anything else, message me on WhatsApp.</p></div>
+    <div class="faqs"><details><summary>What does it cost?</summary><p>Every project starts with a free 30-minute call. After that you get a fixed-scope proposal, so you know the price before any work starts. Paying in full comes with a saving.</p></details><details><summary>How long does it take?</summary><p>Most websites launch within a few weeks of signing off the brief. Your proposal includes the exact dates for each step.</p></details><details><summary>Do I need to be technical?</summary><p>No. Most of my clients aren't. I explain everything in plain English, and you approve every change before it goes live.</p></details><details><summary>What do you need from me?</summary><p>Your story, your photos or past work, and quick approvals at each step. I handle the rest.</p></details><details><summary>Do I own everything?</summary><p>Yes. Your domain, code, accounts and content are all in your name. No lock-in.</p></details><details><summary>What is AI search, and why does it matter?</summary><p>People now ask ChatGPT, Gemini and Google's AI who to call. Those tools recommend businesses they can find clear, trustworthy facts about. I make sure that's you.</p></details></div>
   </div></section>
 </main>
 
