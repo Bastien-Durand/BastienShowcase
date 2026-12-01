@@ -13,7 +13,7 @@
    PICTURE: dark grid hero with the two-triangle mark drawn large, browser-framed work tiles
    COLOUR and TYPE: Bastien Builds deep green #0B1F15, mint #7FE0A8, off-white body, sand accents; Geist light for display
    LAYOUT: full-bleed bands; big statements left, supporting detail right; numbered service rows */
-:root{color-scheme:light;--bg:#F6F5F0;--card:#FFFFFF;--ink:#0B1F15;--mute:#5A665E;--line:#DDE2D9;--deep:#0B1F15;--mint:#7FE0A8;--green:#16803C;--sand:#E8E1D3}
+:root{color-scheme:light;--bg:#F6F5F0;--card:#FFFFFF;--ink:#0B1F15;--mute:#46524B;--line:#C9D1C5;--shadow:0 1px 2px rgba(11,31,21,.06),0 10px 28px rgba(11,31,21,.08);--deep:#0B1F15;--mint:#7FE0A8;--green:#16803C;--sand:#E8E1D3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
@@ -40,7 +40,8 @@ h2{font-weight:300;font-size:clamp(32px,4.8vw,56px);line-height:1.04;letter-spac
 h2 b{font-weight:600}
 .head p{color:var(--mute);margin:0;max-width:48ch}
 .lab{font-size:13px;color:var(--green)}
-.rows{border-top:1px solid var(--line)}
+.rows{border-top:2px solid var(--deep)}
+.row:hover{background:#F3F7F2}
 .row{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
 .row .no{font-size:14px;color:var(--mute);padding-top:6px}
 .row h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.01em}
@@ -48,9 +49,9 @@ h2 b{font-weight:600}
 .row ul{list-style:none;margin:0;padding:0;font-size:15px}
 .row li{padding:3px 0;display:flex;gap:8px}
 .row li::before{content:"";width:7px;height:7px;margin-top:9px;background:var(--mint);transform:rotate(45deg);flex:none}
-.process{background:var(--sand)}
+.process{background:var(--sand);border-top:1px solid #D6CCB8;border-bottom:1px solid #D6CCB8}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.step{background:var(--bg);border-radius:18px;padding:26px;position:relative}
+.step{background:#FFFFFF;border:1px solid #D6CCB8;border-radius:18px;padding:26px;position:relative;box-shadow:var(--shadow)}
 .step .tri{width:34px;height:30px;color:var(--green);margin-bottom:18px}
 .step h3{margin:0 0 8px;font-size:21px;font-weight:500}
 .step p{margin:0;color:var(--mute);font-size:15px}
@@ -58,7 +59,7 @@ h2 b{font-weight:600}
 .work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .tile{grid-column:span 2;text-decoration:none;color:inherit;display:block}
 .tile.big{grid-column:span 3}
-.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 .chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:#FBFBF8}
 .chrome i{width:9px;height:9px;border-radius:50%;background:#D7DCD3}
 .chrome span{margin-left:8px;font-size:12px;color:var(--mute);background:#EFF1EC;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -69,11 +70,12 @@ h2 b{font-weight:600}
 .screen .bars i:nth-child(1){width:70%}.screen .bars i:nth-child(2){width:52%}.screen .bars i:nth-child(3){width:38%;opacity:.5;height:22px;border-radius:7px}
 .cap{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;font-size:15px}
 .cap b{font-weight:500}
+.cap b{color:var(--ink)}
 .cap span{color:var(--mute);text-align:right}
 .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .tile:hover .frame{border-color:var(--green)}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.why div{border-top:2px solid var(--deep);padding-top:20px}
+.why div{background:#F1F4EF;border:1px solid var(--line);border-top:3px solid var(--deep);border-radius:0 0 14px 14px;padding:22px}
 .why h3{margin:0 0 8px;font-size:22px;font-weight:500}
 .why p{margin:0;color:var(--mute)}
 .cta{padding-block:clamp(72px,10vw,128px)}
@@ -110,7 +112,7 @@ h2 b{font-weight:600}
 </header>
 
 <main>
-  <section id="services"><div class="wrap">
+  <section id="services" style="background:#FFFFFF"><div class="wrap">
     <div class="head">
       <div><div class="lab mono">Services</div><h2>Everything your business needs <b>online</b></h2></div>
       <p>Take one service or the whole system. Each part feeds the others: the website is the hub, and everything else brings people to it.</p>
@@ -139,7 +141,7 @@ h2 b{font-weight:600}
     </div>
   </div></section>
 
-  <section id="work"><div class="wrap">
+  <section id="work" style="background:#E9EEE7"><div class="wrap">
     <div class="head">
       <div><div class="lab mono">Selected work</div><h2>Sites I've designed <b>and built</b></h2></div>
       <p>Coaches, clubs, health practices and communities across Sydney. Tap any to visit the live site.</p>
@@ -155,7 +157,7 @@ h2 b{font-weight:600}
     </div>
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap">
+  <section style="background:#FFFFFF"><div class="wrap">
     <div class="head"><div><div class="lab mono">Why work with me</div><h2>Agency quality, <b>without the agency</b></h2></div></div>
     <div class="why">
       <div><h3>One person, end to end</h3><p>The person you talk to is the person who designs, builds and reports. Nothing lost in hand-offs.</p></div>
