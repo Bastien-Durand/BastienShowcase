@@ -27,7 +27,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-u
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:clamp(56px,9vw,120px)}
 .eyebrow{font-size:13px;color:var(--mint)}
 h1{font-weight:300;font-size:clamp(42px,7.2vw,84px);line-height:1;letter-spacing:-.03em;margin:14px 0 22px;text-wrap:balance}
-h1 b{font-weight:600}
+h1 b{font-weight:600;color:#9AF0BE}
+.hero-band{background-color:#1D4A35;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px)}
+.hero-band .hero p{color:#D5E4DA}
+.hero-band .stats span{color:#B5CBBD}
+.hero-band .top nav a{color:#D5E4DA}
 .hero p{font-size:19px;color:#C3D0C7;max-width:50ch;margin:0}
 .mark{width:100%;max-width:360px;justify-self:end;color:var(--mint)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff1a}
@@ -116,7 +120,7 @@ h2 b{font-weight:600}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 120 60"><path d="M2 56 L28 4 L54 56 Z M9 42 H47" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M66 12 H118 L92 60 Z M72 24 H112" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol><symbol id="tri" viewBox="0 0 60 52"><path d="M3 49 L30 3 L57 49 Z M10 37 H50" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol></svg>
 
-<header class="dark">
+<header class="dark hero-band">
   <div class="wrap top">
     <div class="brand"><svg width="46" height="23" style="color:#7FE0A8" aria-hidden="true"><use href="#logo"/></svg>Bastien Builds</div>
     <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a></nav>
@@ -125,7 +129,7 @@ h2 b{font-weight:600}
     <div>
       <div class="eyebrow mono">Independent digital studio · Sydney</div>
       <h1>Websites, search and systems that bring you <b>the right clients</b></h1>
-      <p>I design and build your website, make sure Google and AI search can find you, keep you visible with content, and automate the busywork. One person, end to end, so nothing gets lost between agencies.</p>
+      <p>I design and build your website, make sure Google and AI search can find you, keep you visible with content and distribution, and automate the busywork. One person, end to end, so nothing gets lost between agencies.</p>
     </div>
     <svg class="mark" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 56 L28 4 L54 56 Z M9 42 H47" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 12 H118 L92 60 Z M72 24 H112" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
   </div>
@@ -144,13 +148,14 @@ h2 b{font-weight:600}
       <p>Take one service or the whole system. Tap any service to add it to your plan.</p>
     </div>
     <div class="rows">
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Websites and design"><div class="no mono">01</div><h3>Websites and design</h3><p>A fast, distinctive site designed around your work and built to turn visitors into enquiries.</p><ul><li>Custom design</li><li>Mobile-first build</li><li>Enquiry forms that qualify leads</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Brand and copywriting"><div class="no mono">02</div><h3>Brand and copywriting</h3><p>Your voice, colours and story, written so a client understands why you within seconds.</p><ul><li>Brand system</li><li>Website copy</li><li>Founder posts</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Google and AI search"><div class="no mono">03</div><h3>Google and AI search</h3><p>Pages built so Google ranks you and ChatGPT and Google's AI recommend you by name.</p><ul><li>Local search strategy</li><li>AI search optimisation</li><li>Suburb and service pages</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Google Business Profile"><div class="no mono">04</div><h3>Google Business Profile</h3><p>Set up and optimised so you appear on Maps with photos, reviews and a call button.</p><ul><li>Profile set-up</li><li>Review strategy</li><li>Local ranking</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Content engine"><div class="no mono">05</div><h3>Content engine</h3><p>Posts made from the work you already have, designed and scheduled for you. No filming needed.</p><ul><li>Social campaigns</li><li>LinkedIn</li><li>Scheduling</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Analytics and reporting"><div class="no mono">06</div><h3>Analytics and reporting</h3><p>Know what's working. A clear report lands in your inbox every month with the next moves.</p><ul><li>Tracking set-up</li><li>Monthly report</li><li>Recommendations</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
-      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Automation and AI systems"><div class="no mono">07</div><h3>Automation and AI systems</h3><p>Instant replies, review requests and a private AI for your business, so you get hours back each week.</p><ul><li>WhatsApp replies</li><li>Email newsletters</li><li>AI business assistant</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Go-to-market strategy"><div class="no mono">01</div><h3>Go-to-market strategy</h3><p>A clear plan for who you sell to, what you say to them and which channels to win first.</p><ul><li>Ideal client profile</li><li>Positioning and offer</li><li>Channel and launch plan</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Websites and design"><div class="no mono">02</div><h3>Websites and design</h3><p>A fast, distinctive site designed around your work and built to turn visitors into enquiries.</p><ul><li>Custom design</li><li>Mobile-first build</li><li>Enquiry forms that qualify leads</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Brand and copywriting"><div class="no mono">03</div><h3>Brand and copywriting</h3><p>Your voice, colours and story, written so a client understands why you within seconds.</p><ul><li>Brand system</li><li>Website copy</li><li>Founder posts</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Google and AI search"><div class="no mono">04</div><h3>Google and AI search</h3><p>Pages built so Google ranks you and ChatGPT and Google's AI recommend you by name.</p><ul><li>Local search strategy</li><li>AI search optimisation</li><li>Suburb and service pages</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Google Business Profile"><div class="no mono">05</div><h3>Google Business Profile</h3><p>Set up and optimised so you appear on Maps with photos, reviews and a call button.</p><ul><li>Profile set-up</li><li>Review strategy</li><li>Local ranking</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Content and distribution engine"><div class="no mono">06</div><h3>Content and distribution engine</h3><p>Content made from the work you already have, then distributed across the right channels on a schedule. No filming needed.</p><ul><li>Social campaigns</li><li>LinkedIn</li><li>Distribution and scheduling</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Analytics and reporting"><div class="no mono">07</div><h3>Analytics and reporting</h3><p>Know what's working. A clear report lands in your inbox every month with the next moves.</p><ul><li>Tracking set-up</li><li>Monthly report</li><li>Recommendations</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
+      <div class="row" role="button" tabindex="0" aria-pressed="false" data-svc="Automation and AI systems"><div class="no mono">08</div><h3>Automation and AI systems</h3><p>Instant replies, review requests and a private AI for your business, so you get hours back each week.</p><ul><li>WhatsApp replies</li><li>Email newsletters</li><li>AI business assistant</li></ul><span class="add" aria-hidden="true"><i></i><em class="lbl" style="font-style:normal">Add</em></span></div>
     </div>
   </div></section>
 
@@ -159,7 +164,7 @@ h2 b{font-weight:600}
       <div><div class="lab mono">Process</div><h2>Clear steps, <b>no surprises</b></h2></div>
       <p>Every stage ends with one thing you approve, with two rounds of revisions on each design step.</p>
     </div>
-    <div class="timeline"><div class="st"><div class="node mono">1</div><div class="card"><h3>Discover</h3><p>Your story, goals, clients and the work you're proudest of.</p><span class="ok">You approve a one-page brief</span></div></div><div class="st"><div class="node mono">2</div><div class="card"><h3>Design</h3><p>Brand, voice and three homepage directions to choose from.</p><span class="ok">You pick a direction</span></div></div><div class="st"><div class="node mono">3</div><div class="card"><h3>Build and launch</h3><p>Site, Google profile, tracking and forms, tested and live.</p><span class="ok">You click through a preview</span></div></div><div class="st"><div class="node mono">4</div><div class="card"><h3>Grow</h3><p>Content, search and monthly reporting that keep you visible.</p><span class="ok">You get a monthly report</span></div></div></div>
+    <div class="timeline"><div class="st"><div class="node mono">1</div><div class="card"><h3>Discover</h3><p>Your story, goals, clients and the work you're proudest of.</p><span class="ok">You approve a one-page brief</span></div></div><div class="st"><div class="node mono">2</div><div class="card"><h3>Design</h3><p>Brand, voice and three homepage directions to choose from.</p><span class="ok">You pick a direction</span></div></div><div class="st"><div class="node mono">3</div><div class="card"><h3>Build and launch</h3><p>Site, Google profile, tracking and forms, tested and live.</p><span class="ok">You click through a preview</span></div></div><div class="st"><div class="node mono">4</div><div class="card"><h3>Grow</h3><p>Content, distribution, search and monthly reporting that keep you visible.</p><span class="ok">You get a monthly report</span></div></div></div>
   </div></section>
 
   <section id="plan" style="background:#FFFFFF"><div class="wrap">
