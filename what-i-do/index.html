@@ -50,12 +50,31 @@ h2 b{font-weight:600}
 .row li{padding:3px 0;display:flex;gap:8px}
 .row li::before{content:"";width:7px;height:7px;margin-top:9px;background:var(--mint);transform:rotate(45deg);flex:none}
 .process{background:var(--sand);border-top:1px solid #D6CCB8;border-bottom:1px solid #D6CCB8}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.step{background:#FFFFFF;border:1px solid #D6CCB8;border-radius:18px;padding:26px;position:relative;box-shadow:var(--shadow)}
-.step .tri{width:34px;height:30px;color:var(--green);margin-bottom:18px}
-.step h3{margin:0 0 8px;font-size:21px;font-weight:500}
-.step p{margin:0;color:var(--mute);font-size:15px}
-.step em{display:block;font-style:normal;font-size:13px;color:var(--green);margin-top:14px}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:8px}
+.timeline::before{content:"";position:absolute;left:28px;right:28px;top:36px;height:3px;background:linear-gradient(90deg,var(--deep),var(--green));border-radius:2px}
+.st{position:relative}
+.node{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--deep);border:4px solid var(--sand);box-shadow:0 0 0 2px var(--deep);display:grid;place-items:center;color:var(--mint);font-size:18px;font-weight:600;margin-bottom:20px}
+.st .card{background:#FFFFFF;border:1px solid #D6CCB8;border-radius:18px;padding:22px;box-shadow:var(--shadow);height:calc(100% - 78px);display:flex;flex-direction:column}
+.st h3{margin:0 0 8px;font-size:21px;font-weight:500}
+.st p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.st .ok{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--deep);color:#EEF3EF;font-size:13px;border-radius:999px;padding:6px 12px}
+.st .ok::before{content:"✓";color:var(--mint);font-weight:600}
+.int{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--deep);background:#fff;color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer}
+.int[aria-pressed=true]{background:var(--deep);color:#fff}
+.int[aria-pressed=true]::before{content:"✓";color:var(--mint)}
+.int[aria-pressed=false]::before{content:"+"}
+.plan{background:var(--deep);color:#EEF3EF;border-radius:22px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.plan h2{color:#fff}
+.plan p{color:#C3D0C7;margin:12px 0 0}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.pick{min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #ffffff40;background:transparent;color:#EEF3EF;font:15px Geist,sans-serif;cursor:pointer}
+.pick[aria-pressed=true]{background:var(--mint);color:var(--deep);border-color:var(--mint);font-weight:500}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.send input{flex:1 1 200px;min-height:48px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff10;color:#fff;font:16px Geist,sans-serif;padding:10px 14px}
+.send input::placeholder{color:#9FB3A6}
+.go{min-height:50px;padding:12px 22px;border-radius:999px;border:0;background:var(--mint);color:var(--deep);font:600 15px Geist,sans-serif;cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.count{font-size:14px;color:#9FB3A6;margin-top:14px}
 .work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .tile{grid-column:span 2;text-decoration:none;color:inherit;display:block}
 .tile.big{grid-column:span 3}
@@ -83,8 +102,8 @@ h2 b{font-weight:600}
 .cta .row2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .cta a{display:inline-flex;align-items:center;min-height:50px;padding:12px 22px;border-radius:999px;background:var(--mint);color:var(--deep);font-weight:500;text-decoration:none}
 .cta .contact{color:#9FB3A6;font-size:15px;margin-top:14px}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.mark{display:none}.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:44px minmax(0,1fr)}.row p,.row ul{grid-column:2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.big{grid-column:span 1}.why{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}}
-@media(max-width:560px){.steps,.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.mark{display:none}.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:44px minmax(0,1fr)}.row p,.row ul{grid-column:2}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline::before{display:none}.plan{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.big{grid-column:span 1}.why{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}}
+@media(max-width:560px){.timeline,.work{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -118,13 +137,13 @@ h2 b{font-weight:600}
       <p>Take one service or the whole system. Each part feeds the others: the website is the hub, and everything else brings people to it.</p>
     </div>
     <div class="rows">
-      <div class="row"><div class="no mono">01</div><h3>Websites and design</h3><p>A fast, distinctive site designed around your work and built to turn visitors into enquiries.</p><ul><li>Custom design</li><li>Mobile-first build</li><li>Enquiry forms that qualify leads</li></ul></div>
-      <div class="row"><div class="no mono">02</div><h3>Brand and copywriting</h3><p>Your voice, colours and story, written so a client understands why you within seconds.</p><ul><li>Brand system</li><li>Website copy</li><li>Founder posts</li></ul></div>
-      <div class="row"><div class="no mono">03</div><h3>Google and AI search</h3><p>Pages built so Google ranks you and ChatGPT and Google's AI recommend you by name.</p><ul><li>Local search strategy</li><li>AI search optimisation</li><li>Suburb and service pages</li></ul></div>
-      <div class="row"><div class="no mono">04</div><h3>Google Business Profile</h3><p>Set up and optimised so you appear on Maps with photos, reviews and a call button.</p><ul><li>Profile set-up</li><li>Review strategy</li><li>Local ranking</li></ul></div>
-      <div class="row"><div class="no mono">05</div><h3>Content engine</h3><p>Posts made from the work you already have, designed and scheduled for you. No filming needed.</p><ul><li>Social campaigns</li><li>LinkedIn</li><li>Scheduling</li></ul></div>
-      <div class="row"><div class="no mono">06</div><h3>Analytics and reporting</h3><p>Know what's working. A clear report lands in your inbox every month with the next moves.</p><ul><li>Tracking set-up</li><li>Monthly report</li><li>Recommendations</li></ul></div>
-      <div class="row"><div class="no mono">07</div><h3>Automation and AI systems</h3><p>Instant replies, review requests and a private AI for your business, so you get hours back each week.</p><ul><li>WhatsApp replies</li><li>Email newsletters</li><li>AI business assistant</li></ul></div>
+      <div class="row"><div class="no mono">01</div><h3>Websites and design</h3><p>A fast, distinctive site designed around your work and built to turn visitors into enquiries.</p><ul><li>Custom design</li><li>Mobile-first build</li><li>Enquiry forms that qualify leads</li></ul><button class="int" data-svc="Websites and design" aria-pressed="false">Interested</button></div>
+      <div class="row"><div class="no mono">02</div><h3>Brand and copywriting</h3><p>Your voice, colours and story, written so a client understands why you within seconds.</p><ul><li>Brand system</li><li>Website copy</li><li>Founder posts</li></ul><button class="int" data-svc="Brand and copywriting" aria-pressed="false">Interested</button></div>
+      <div class="row"><div class="no mono">03</div><h3>Google and AI search</h3><p>Pages built so Google ranks you and ChatGPT and Google's AI recommend you by name.</p><ul><li>Local search strategy</li><li>AI search optimisation</li><li>Suburb and service pages</li></ul><button class="int" data-svc="Google and AI search" aria-pressed="false">Interested</button></div>
+      <div class="row"><div class="no mono">04</div><h3>Google Business Profile</h3><p>Set up and optimised so you appear on Maps with photos, reviews and a call button.</p><ul><li>Profile set-up</li><li>Review strategy</li><li>Local ranking</li></ul><button class="int" data-svc="Google Business Profile" aria-pressed="false">Interested</button></div>
+      <div class="row"><div class="no mono">05</div><h3>Content engine</h3><p>Posts made from the work you already have, designed and scheduled for you. No filming needed.</p><ul><li>Social campaigns</li><li>LinkedIn</li><li>Scheduling</li></ul><button class="int" data-svc="Content engine" aria-pressed="false">Interested</button></div>
+      <div class="row"><div class="no mono">06</div><h3>Analytics and reporting</h3><p>Know what's working. A clear report lands in your inbox every month with the next moves.</p><ul><li>Tracking set-up</li><li>Monthly report</li><li>Recommendations</li></ul><button class="int" data-svc="Analytics and reporting" aria-pressed="false">Interested</button></div>
+      <div class="row"><div class="no mono">07</div><h3>Automation and AI systems</h3><p>Instant replies, review requests and a private AI for your business, so you get hours back each week.</p><ul><li>WhatsApp replies</li><li>Email newsletters</li><li>AI business assistant</li></ul><button class="int" data-svc="Automation and AI systems" aria-pressed="false">Interested</button></div>
     </div>
   </div></section>
 
@@ -133,11 +152,17 @@ h2 b{font-weight:600}
       <div><div class="lab mono">Process</div><h2>Clear steps, <b>no surprises</b></h2></div>
       <p>Every stage ends with one thing you approve, with two rounds of revisions on each design step.</p>
     </div>
-    <div class="steps">
-      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Discover</h3><p>Your story, goals, clients and the work you're proudest of.</p><em>You approve a one-page brief</em></div>
-      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Design</h3><p>Brand, voice and three homepage directions to choose from.</p><em>You pick a direction</em></div>
-      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Build and launch</h3><p>Site, Google profile, tracking and forms, tested and live.</p><em>You click through a preview</em></div>
-      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Grow</h3><p>Content, search and monthly reporting that keep you visible.</p><em>You get a monthly report</em></div>
+    <div class="timeline"><div class="st"><div class="node mono">1</div><div class="card"><h3>Discover</h3><p>Your story, goals, clients and the work you're proudest of.</p><span class="ok">You approve a one-page brief</span></div></div><div class="st"><div class="node mono">2</div><div class="card"><h3>Design</h3><p>Brand, voice and three homepage directions to choose from.</p><span class="ok">You pick a direction</span></div></div><div class="st"><div class="node mono">3</div><div class="card"><h3>Build and launch</h3><p>Site, Google profile, tracking and forms, tested and live.</p><span class="ok">You click through a preview</span></div></div><div class="st"><div class="node mono">4</div><div class="card"><h3>Grow</h3><p>Content, search and monthly reporting that keep you visible.</p><span class="ok">You get a monthly report</span></div></div></div>
+  </div></section>
+
+  <section id="plan" style="background:#FFFFFF"><div class="wrap">
+    <div class="plan">
+      <div><div class="eyebrow mono">Build your plan</div><h2>What would help <b>your business?</b></h2><p>Tap everything you're interested in. I'll come back with a plan and a price, usually within a day.</p></div>
+      <div>
+        <div class="picks" id="picks"></div>
+        <div class="send"><input id="who" type="text" placeholder="Your name and business (optional)" aria-label="Your name and business"><button class="go" id="go" disabled>Send on WhatsApp</button></div>
+        <div class="count" id="count">Nothing selected yet</div>
+      </div>
     </div>
   </div></section>
 
@@ -173,5 +198,23 @@ h2 b{font-weight:600}
     <a href="https://bastienbuilds.com" target="_blank" rel="noopener">Visit bastienbuilds.com ↗</a>
   </div>
 </div></section>
+<script>
+{
+const svcs=[...document.querySelectorAll('.row h3')].map(h=>h.textContent).concat(['Not sure yet']);
+const sel=new Set();
+const picks=document.getElementById('picks'),go=document.getElementById('go'),count=document.getElementById('count');
+const track=(event,data)=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event},data));if(typeof window.gtag==='function')window.gtag('event',event,data);};
+picks.innerHTML=svcs.map(v=>`<button class="pick" aria-pressed="false" data-svc="${v}">${v}</button>`).join('');
+function sync(){
+  document.querySelectorAll('[data-svc]').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.svc)));
+  go.disabled=!sel.size;count.textContent=sel.size?`${sel.size} selected: ${[...sel].join(', ')}`:'Nothing selected yet';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;const v=b.dataset.svc;const on=!sel.has(v);on?sel.add(v):sel.delete(v);track('service_interest',{service:v,action:on?'select':'deselect',source:b.classList.contains('int')?'service_row':'plan'});sync();});
+go.addEventListener('click',()=>{const who=document.getElementById('who').value.trim();track('interest_submit',{services:[...sel].join(', '),count:sel.size});
+  const msg=`Hi Bastien${who?`, it's ${who}`:''}. I'm interested in: ${[...sel].join(', ')}. Could you put a plan together?`;
+  window.open('https://wa.me/61451604063?text='+encodeURIComponent(msg),'_blank','noopener');});
+sync();
+}
+</script>
 </body>
 </html>
