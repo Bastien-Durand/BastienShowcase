@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bastien Builds: what I do</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident independent studio, calm and precise, showing its capabilities across a table
+   IDEA: a studio capabilities book, one strong idea per screen as you scroll
+   PICTURE: dark grid hero with the two-triangle mark drawn large, browser-framed work tiles
+   COLOUR and TYPE: Bastien Builds deep green #0B1F15, mint #7FE0A8, off-white body, sand accents; Geist light for display
+   LAYOUT: full-bleed bands; big statements left, supporting detail right; numbered service rows */
+:root{color-scheme:light;--bg:#F6F5F0;--card:#FFFFFF;--ink:#0B1F15;--mute:#5A665E;--line:#DDE2D9;--deep:#0B1F15;--mint:#7FE0A8;--green:#16803C;--sand:#E8E1D3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+.dark{background:var(--deep);color:#EEF3EF;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:48px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;border-bottom:1px solid #ffffff1a}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:18px;letter-spacing:-.01em}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{color:#C9D6CD;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:clamp(56px,9vw,120px)}
+.eyebrow{font-size:13px;color:var(--mint)}
+h1{font-weight:300;font-size:clamp(42px,7.2vw,84px);line-height:1;letter-spacing:-.03em;margin:14px 0 22px;text-wrap:balance}
+h1 b{font-weight:600}
+.hero p{font-size:19px;color:#C3D0C7;max-width:50ch;margin:0}
+.mark{width:100%;max-width:360px;justify-self:end;color:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff1a}
+.stats div{padding:22px 0}
+.stats b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:500;letter-spacing:-.02em;color:#fff}
+.stats span{font-size:14px;color:#9FB3A6}
+section{padding-block:clamp(64px,9vw,112px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+h2{font-weight:300;font-size:clamp(32px,4.8vw,56px);line-height:1.04;letter-spacing:-.025em;margin:10px 0 0;text-wrap:balance}
+h2 b{font-weight:600}
+.head p{color:var(--mute);margin:0;max-width:48ch}
+.lab{font-size:13px;color:var(--green)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .no{font-size:14px;color:var(--mute);padding-top:6px}
+.row h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.01em}
+.row p{margin:0;color:var(--mute)}
+.row ul{list-style:none;margin:0;padding:0;font-size:15px}
+.row li{padding:3px 0;display:flex;gap:8px}
+.row li::before{content:"";width:7px;height:7px;margin-top:9px;background:var(--mint);transform:rotate(45deg);flex:none}
+.process{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--bg);border-radius:18px;padding:26px;position:relative}
+.step .tri{width:34px;height:30px;color:var(--green);margin-bottom:18px}
+.step h3{margin:0 0 8px;font-size:21px;font-weight:500}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.step em{display:block;font-style:normal;font-size:13px;color:var(--green);margin-top:14px}
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.tile{grid-column:span 2;text-decoration:none;color:inherit;display:block}
+.tile.big{grid-column:span 3}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:#FBFBF8}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#D7DCD3}
+.chrome span{margin-left:8px;font-size:12px;color:var(--mute);background:#EFF1EC;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.screen{aspect-ratio:16/10;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.screen .nm{font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.1;max-width:14ch}
+.screen .bars{display:grid;gap:7px}
+.screen .bars i{height:7px;border-radius:4px;background:currentColor;opacity:.18}
+.screen .bars i:nth-child(1){width:70%}.screen .bars i:nth-child(2){width:52%}.screen .bars i:nth-child(3){width:38%;opacity:.5;height:22px;border-radius:7px}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;font-size:15px}
+.cap b{font-weight:500}
+.cap span{color:var(--mute);text-align:right}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.tile:hover .frame{border-color:var(--green)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.why div{border-top:2px solid var(--deep);padding-top:20px}
+.why h3{margin:0 0 8px;font-size:22px;font-weight:500}
+.why p{margin:0;color:var(--mute)}
+.cta{padding-block:clamp(72px,10vw,128px)}
+.cta h2{color:#fff;max-width:18ch}
+.cta .row2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:50px;padding:12px 22px;border-radius:999px;background:var(--mint);color:var(--deep);font-weight:500;text-decoration:none}
+.cta .contact{color:#9FB3A6;font-size:15px;margin-top:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.mark{display:none}.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:44px minmax(0,1fr)}.row p,.row ul{grid-column:2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.big{grid-column:span 1}.why{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}}
+@media(max-width:560px){.steps,.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 120 60"><path d="M2 56 L28 4 L54 56 Z M9 42 H47" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M66 12 H118 L92 60 Z M72 24 H112" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol><symbol id="tri" viewBox="0 0 60 52"><path d="M3 49 L30 3 L57 49 Z M10 37 H50" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol></svg>
+
+<header class="dark">
+  <div class="wrap top">
+    <div class="brand"><svg width="46" height="23" style="color:#7FE0A8" aria-hidden="true"><use href="#logo"/></svg>Bastien Builds</div>
+    <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow mono">Independent digital studio · Sydney</div>
+      <h1>Websites, search and systems that bring you <b>the right clients</b></h1>
+      <p>I design and build your website, make sure Google and AI search can find you, keep you visible with content, and automate the busywork. One person, end to end, so nothing gets lost between agencies.</p>
+    </div>
+    <svg class="mark" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 56 L28 4 L54 56 Z M9 42 H47" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 12 H118 L92 60 Z M72 24 H112" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="wrap stats">
+    <div><b>7</b><span>Live client sites</span></div>
+    <div><b>1</b><span>Point of contact, start to finish</span></div>
+    <div><b>100%</b><span>Yours: domain, code, accounts</span></div>
+    <div><b>Monthly</b><span>Reporting, in plain English</span></div>
+  </div>
+</header>
+
+<main>
+  <section id="services"><div class="wrap">
+    <div class="head">
+      <div><div class="lab mono">Services</div><h2>Everything your business needs <b>online</b></h2></div>
+      <p>Take one service or the whole system. Each part feeds the others: the website is the hub, and everything else brings people to it.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="no mono">01</div><h3>Websites and design</h3><p>A fast, distinctive site designed around your work and built to turn visitors into enquiries.</p><ul><li>Custom design</li><li>Mobile-first build</li><li>Enquiry forms that qualify leads</li></ul></div>
+      <div class="row"><div class="no mono">02</div><h3>Brand and copywriting</h3><p>Your voice, colours and story, written so a client understands why you within seconds.</p><ul><li>Brand system</li><li>Website copy</li><li>Founder posts</li></ul></div>
+      <div class="row"><div class="no mono">03</div><h3>Google and AI search</h3><p>Pages built so Google ranks you and ChatGPT and Google's AI recommend you by name.</p><ul><li>Local search strategy</li><li>AI search optimisation</li><li>Suburb and service pages</li></ul></div>
+      <div class="row"><div class="no mono">04</div><h3>Google Business Profile</h3><p>Set up and optimised so you appear on Maps with photos, reviews and a call button.</p><ul><li>Profile set-up</li><li>Review strategy</li><li>Local ranking</li></ul></div>
+      <div class="row"><div class="no mono">05</div><h3>Content engine</h3><p>Posts made from the work you already have, designed and scheduled for you. No filming needed.</p><ul><li>Social campaigns</li><li>LinkedIn</li><li>Scheduling</li></ul></div>
+      <div class="row"><div class="no mono">06</div><h3>Analytics and reporting</h3><p>Know what's working. A clear report lands in your inbox every month with the next moves.</p><ul><li>Tracking set-up</li><li>Monthly report</li><li>Recommendations</li></ul></div>
+      <div class="row"><div class="no mono">07</div><h3>Automation and AI systems</h3><p>Instant replies, review requests and a private AI for your business, so you get hours back each week.</p><ul><li>WhatsApp replies</li><li>Email newsletters</li><li>AI business assistant</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="process" class="process"><div class="wrap">
+    <div class="head">
+      <div><div class="lab mono">Process</div><h2>Clear steps, <b>no surprises</b></h2></div>
+      <p>Every stage ends with one thing you approve, with two rounds of revisions on each design step.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Discover</h3><p>Your story, goals, clients and the work you're proudest of.</p><em>You approve a one-page brief</em></div>
+      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Design</h3><p>Brand, voice and three homepage directions to choose from.</p><em>You pick a direction</em></div>
+      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Build and launch</h3><p>Site, Google profile, tracking and forms, tested and live.</p><em>You click through a preview</em></div>
+      <div class="step"><svg class="tri"><use href="#tri"/></svg><h3>Grow</h3><p>Content, search and monthly reporting that keep you visible.</p><em>You get a monthly report</em></div>
+    </div>
+  </div></section>
+
+  <section id="work"><div class="wrap">
+    <div class="head">
+      <div><div class="lab mono">Selected work</div><h2>Sites I've designed <b>and built</b></h2></div>
+      <p>Coaches, clubs, health practices and communities across Sydney. Tap any to visit the live site.</p>
+    </div>
+    <div class="work">
+      <a class="tile big" href="https://youthlivingskills.com.au" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">youthlivingskills.com.au</span></div><img class="shot" src="/assets/sites/youth-living-skills.jpg" alt="Youth Living Skills website" loading="lazy"></div><div class="cap"><b>Youth Living Skills</b><span>In-home therapy, Sydney</span></div></a>
+      <a class="tile big" href="https://modifieddriving.com.au" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">modifieddriving.com.au</span></div><img class="shot" src="/assets/sites/modified-driving.jpg" alt="Modified Driving Solutions website" loading="lazy"></div><div class="cap"><b>Modified Driving Solutions</b><span>OT driving assessments</span></div></a>
+      <a class="tile" href="https://kimtennis.com" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">kimtennis.com</span></div><img class="shot" src="/assets/sites/kim-freebairn-tennis.jpg" alt="Kim Freebairn Tennis website" loading="lazy"></div><div class="cap"><b>Kim Freebairn Tennis</b><span>Coaching, Sydney</span></div></a>
+      <a class="tile" href="https://cbtennis.com.au" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">cbtennis.com.au</span></div><img class="shot" src="/assets/sites/coogee-beach-tennis.jpg" alt="Coogee Beach Tennis website" loading="lazy"></div><div class="cap"><b>Coogee Beach Tennis</b><span>Tennis club</span></div></a>
+      <a class="tile" href="https://easternsuburbstennis.com.au" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">easternsuburbstennis.com.au</span></div><img class="shot" src="/assets/sites/esta-junior.jpg" alt="Eastern Suburbs Tennis website" loading="lazy"></div><div class="cap"><b>Eastern Suburbs Tennis</b><span>Association, Kingsford</span></div></a>
+      <a class="tile big" href="https://sisterhoodclub.com.au" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">sisterhoodclub.com.au</span></div><img class="shot" src="/assets/sites/sisterhood-club.jpg" alt="Sisterhood Club website" loading="lazy"></div><div class="cap"><b>Sisterhood Club</b><span>Women's networking</span></div></a>
+      <a class="tile big" href="https://jrny.club" target="_blank" rel="noopener"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="mono">jrny.club</span></div><img class="shot" src="/assets/sites/jrny-club.jpg" alt="JRNY Club website" loading="lazy"></div><div class="cap"><b>JRNY Club</b><span>Membership community</span></div></a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="head"><div><div class="lab mono">Why work with me</div><h2>Agency quality, <b>without the agency</b></h2></div></div>
+    <div class="why">
+      <div><h3>One person, end to end</h3><p>The person you talk to is the person who designs, builds and reports. Nothing lost in hand-offs.</p></div>
+      <div><h3>Built fast with AI</h3><p>Modern AI tools let me deliver in weeks what agencies quote in months, at a fraction of the cost.</p></div>
+      <div><h3>You own everything</h3><p>Domain, code and accounts are in your name. No lock-in, no hostage websites.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<section class="dark cta"><div class="wrap">
+  <div class="row2">
+    <div><div class="eyebrow mono">Next step</div><h2>Let's map what yours <b>could look like</b></h2><div class="contact">bastienbuilds.com · WhatsApp 0451 604 063</div></div>
+    <a href="https://bastienbuilds.com" target="_blank" rel="noopener">Visit bastienbuilds.com ↗</a>
+  </div>
+</div></section>
+</body>
+</html>
