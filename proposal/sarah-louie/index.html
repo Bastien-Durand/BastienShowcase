@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarah & Louie: your package</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, nothing to read twice
+   IDEA: a menu you tap, like choosing a finish in a showroom
+   PICTURE: three package cards, a grid of add-on tiles, and a live total
+   COLOUR and TYPE: Bastien Builds deep green #0B1F15, mint #7FE0A8, light green surfaces; Geist
+   LAYOUT: one column of choices, sticky total at the bottom */
+:root{color-scheme:light;--bg:#F6F5F0;--card:#FFFFFF;--ink:#0B1F15;--mute:#46524B;--line:#C9D1C5;--deep:#0B1F15;--mint:#7FE0A8;--green:#16803C;--soft:#E3F5E9;--shadow:0 1px 2px rgba(11,31,21,.06),0 10px 28px rgba(11,31,21,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;padding-bottom:190px}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+header{background:#11301F;color:#EEF3EF;background-image:linear-gradient(#ffffff0e 1px,transparent 1px),linear-gradient(90deg,#ffffff0e 1px,transparent 1px);background-size:44px 44px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500}
+.save{font-size:12px;color:var(--mint)}
+.hero{padding-block:30px 44px}
+.hero .k{font-size:13px;color:var(--mint)}
+h1{font-weight:300;font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.025em;margin:8px 0 10px}
+h1 b{font-weight:600;color:#9AF0BE}
+.hero p{margin:0;color:#D5E4DA;max-width:52ch}
+section{padding-block:40px}
+h2{font-weight:300;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:0 0 6px}
+h2 b{font-weight:600}
+.sub{color:var(--mute);margin:0 0 22px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.tier{position:relative;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.tier:hover{border-color:var(--green)}
+.tier.on{border:2.5px solid var(--green);background:var(--soft)}
+.tier .nm{font-size:14px;color:var(--green);font-weight:500}
+.tier .pr{font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.tier .tag{font-size:15px;font-weight:500}
+.tier ul{list-style:none;margin:4px 0 0;padding:0;font-size:14px;color:var(--mute)}
+.tier li{display:flex;gap:8px;padding:4px 0}
+.tier li::before{content:"✓";color:var(--green);font-weight:700}
+.tier .pick{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:1.5px solid var(--deep);font-weight:500}
+.tier.on .pick{background:var(--deep);color:#fff}
+.badge{position:absolute;top:-12px;left:20px;background:var(--deep);color:var(--mint);font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.add{text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;align-items:start;box-shadow:var(--shadow)}
+.add:hover{border-color:var(--green)}
+.add b{display:block;font-weight:500;font-size:16px}
+.add span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.add em{display:block;font-style:normal;font-weight:600;margin-top:8px}
+.add i{width:40px;height:40px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;font-style:normal;font-size:22px;color:var(--green);background:#fff}
+.add i::before{content:"+"}
+.add.on{border-color:var(--green);background:var(--soft)}
+.add.on i{background:var(--green);color:#fff}
+.add.on i::before{content:"✓";font-size:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#EEF3EF;box-shadow:0 -10px 30px rgba(0,0,0,.18);z-index:5}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;padding-block:16px;align-items:center}
+.lines{font-size:14px;color:#C3D0C7;max-height:58px;overflow:auto}
+.tot{display:flex;gap:20px;align-items:baseline;flex-wrap:wrap;margin-top:4px}
+.tot b{font-size:clamp(24px,4vw,34px);color:#fff;font-weight:600;letter-spacing:-.02em}
+.tot small{color:#9FB3A6;font-size:13px}
+.tot .mo{font-size:18px;color:var(--mint)}
+.plans{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.plan{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#EEF3EF;font:14px Geist,sans-serif;cursor:pointer}
+.plan.on{background:var(--mint);color:var(--deep);border-color:var(--mint);font-weight:600}
+.today{grid-column:1/-1;font-size:14px;color:#C3D0C7;border-top:1px solid #ffffff1a;padding-top:10px}
+.today b{color:var(--mint)}
+.nogst{font-size:12px;color:#9FB3A6}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(max-width:860px){.tiers,.adds{grid-template-columns:minmax(0,1fr)}.bar .wrap{grid-template-columns:minmax(0,1fr)}.plans{justify-content:flex-start}body{padding-bottom:250px}}
+@media(min-width:861px) and (max-width:1000px){.adds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.add{grid-template-columns:46px minmax(0,1fr) 40px !important}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--deep);display:grid;place-items:center}
+.ico svg{width:39px;height:39px;stroke:var(--mint);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.add.on .ico{background:var(--green)}
+.add.on .ico svg{stroke:#fff}
+.add{position:relative;grid-template-columns:46px minmax(0,1fr) 40px !important;grid-template-rows:1fr auto;align-items:start}
+.add .price{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;font-style:normal;font-weight:700;font-size:18px;color:var(--green)}
+.add .price small{font-size:13px;font-weight:500;color:var(--green)}
+.add .rec{position:absolute;top:-11px;left:14px;background:var(--deep);color:var(--mint);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;margin:0}
+.plans{flex-wrap:nowrap !important}
+.plan{flex:1 1 0;white-space:nowrap;text-align:center}
+.plan.best{border-color:var(--mint);color:var(--mint);font-weight:600}
+.plan.on{background:#FFFFFF !important;color:var(--deep) !important;border-color:#FFFFFF !important}
+.plan.best.on{background:var(--mint) !important;color:var(--deep) !important;border-color:var(--mint) !important}
+@media(max-width:480px){.plan{font-size:12.5px;padding:8px 8px}}
+.plans{display:block !important}
+.plabel{font-size:13px;color:#C3D0C7;margin-bottom:8px}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan{white-space:normal !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:8px 6px !important;line-height:1.2;font-size:14px}
+.plan b{font-weight:600;font-size:14px}
+.plan small{font-size:11.5px;opacity:.85}
+@media(max-width:480px){.plan b{font-size:13px}.plan small{font-size:10.5px}}
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.today:empty{display:none}
+.tot-full{font-size:16px;color:#EEF3EF}
+.tot-full b{font-size:20px}
+.savepill{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--deep);font-weight:700;font-size:16px;padding:7px 16px;border-radius:999px}
+.savepill::before{content:"✓"}
+.savehint{display:inline-flex;align-items:center;border:1.5px solid var(--mint);color:var(--mint);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px}
+.sendrow{grid-column:1/-1}
+.send{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--mint);color:var(--deep);font:700 16px Geist,sans-serif;cursor:pointer}
+.send:disabled{opacity:.4;cursor:not-allowed}
+body{padding-bottom:280px}
+@media(max-width:860px){body{padding-bottom:330px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 120 60"><path d="M2 56 L28 4 L54 56 Z M9 42 H47" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M66 12 H118 L92 60 Z M72 24 H112" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h4"/><circle cx="17" cy="12" r="1.5"/></symbol></svg>
+
+<header>
+  <div class="wrap top"><div class="brand"><svg width="44" height="22" style="color:#7FE0A8" aria-hidden="true"><use href="#logo"/></svg>Bastien Builds</div><div class="save mono" id="save"></div></div>
+  <div class="wrap hero">
+    <div class="k mono">Prepared for Sarah &amp; Louie Renovations</div>
+    <h1>Choose your <b>package</b></h1>
+    <p>Tap a package, add anything extra, and see your total update below.</p>
+  </div>
+</header>
+
+<main>
+  <section><div class="wrap">
+    <h2>Packages</h2>
+    <p class="sub">Every package includes your Google Business Profile, analytics and an enquiry form that asks budget, timeframe and property details.</p>
+    <div class="tiers" id="tiers"></div>
+  </div></section>
+
+  <section style="background:#E9EEE7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <h2>Add <b>extras</b></h2>
+    <p class="sub">Optional. Tap to add or remove. Monthly extras can be cancelled with 30 days' notice.</p>
+    <div class="adds" id="adds"></div>
+  </div></section>
+</main>
+
+<div class="bar" aria-live="polite"><div class="wrap">
+  <div>
+    <div class="lines" id="lines">Choose a package to start</div>
+    <div class="tot"><span><b id="once">$0</b> <small>one-off</small></span><span class="mo" id="mo"></span></div>
+  </div>
+  <div class="plans" id="plans"></div>
+  <div class="today" id="today"></div>
+  <div class="sendrow"><button class="send" id="send" disabled>Send my choices on WhatsApp</button></div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const tiers=[
+ ['Starter',1500,'A strong first home online','',['Website with your 5 best projects','Before/after drag sliders','Google Business Profile set-up','Analytics and enquiry form']],
+ ['Growth',3900,'Found across your suburbs','',['Everything in Starter','All ~30 projects as case studies','Suburb and service pages','Built for Google and AI search','Domain and business email set up']],
+ ['Premium',9950,'Your full brand and growth, done for you in 8 weeks','Recommended for you',['Everything in Growth','Customer research and discovery, with one-on-one interviews with you both','Brand: logo, colours, type, design system','12-month digital growth strategy','A page for each of you, plus 24 AI search pages, published weekly','Google review strategy and awards listed','Facebook, Instagram, LinkedIn set up + 4 weeks of posts','LinkedIn profiles rewritten for you both','2 monthly reports and a results review']]
+];
+const adds=[
+ ['shield','Website care plan','Hosting, security, backups, small edits and your monthly report',149,'m',1],
+ ['pin','Local search growth','Google Business Profile updates, review requests and 2 new suburb pages a month',990,'m',1],
+ ['share','Social media content and distribution','2 posts a week made from your before/afters, published on Instagram, Facebook and LinkedIn',1290,'m'],
+ ['ad','Paid ads management','We run your Google or Meta ads. Ad spend is paid separately, straight to Google or Meta',990,'m'],
+ ['bot','AI assistant and WhatsApp auto-replies','Answers enquiries 24/7 and sends new leads a checklist',1900,'o'],
+ ['mail','Email newsletter set-up','Mailing list, branded template and your first campaign',1500,'o'],
+ ['card','Brand collateral kit','Business cards, email signatures and social templates',590,'o']
+];
+const plans=['Pay in full','50 / 50','3 payments'];const planSub=['Save 5%','Half now, half at launch','Monthly instalments'];
+const S={tier:'',addons:[],plan:plans[0]};
+
+$('#tiers').innerHTML=tiers.map(t=>`<button class="tier" data-t="${t[0]}">${t[3]?`<span class="badge">${t[3]}</span>`:''}<span class="nm">${t[0]}</span><span class="pr">${fmt(t[1])}</span><span class="tag">${t[2]}</span><ul>${t[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="pick">Choose ${t[0]}</span></button>`).join('');
+$('#adds').innerHTML=adds.map(a=>`<button class="add" data-a="${esc(a[1])}"><div class="ico" aria-hidden="true"><svg><use href="#i-${a[0]}"/></svg></div><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div><i aria-hidden="true"></i><em class="price">${fmt(a[3])}<small>${a[4]==='m'?'per month':'one-off'}</small></em>${a[5]?'<span class="rec">Recommended</span>':''}</button>`).join('');
+$('#plans').innerHTML='<div class="plabel">How would you like to pay?</div><div class="prow">'+plans.map((p,i)=>`<button class="plan${i?'':' best'}" data-p="${p}"><b>${p}</b><small>${planSub[i]}</small></button>`).join('')+'</div>';
+
+$('#tiers').addEventListener('click',e=>{const b=e.target.closest('.tier');if(!b)return;S.tier=S.tier===b.dataset.t?'':b.dataset.t;render();save();});
+$('#adds').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const v=b.dataset.a;S.addons=S.addons.includes(v)?S.addons.filter(x=>x!==v):[...S.addons,v];render();save();});
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;S.plan=b.dataset.p;render();save();});
+
+function render(){
+  if(typeof updSend==='function')updSend();
+  document.querySelectorAll('.tier').forEach(b=>{const on=b.dataset.t===S.tier;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.pick').textContent=on?'✓ Chosen':'Choose '+b.dataset.t;});
+  document.querySelectorAll('.add').forEach(b=>{const on=S.addons.includes(b.dataset.a);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.querySelectorAll('.plan').forEach(b=>{const on=b.dataset.p===S.plan;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  let once=0,mo=0;const names=[];
+  const t=tiers.find(x=>x[0]===S.tier);if(t){once+=t[1];names.push(t[0]);}
+  S.addons.forEach(v=>{const a=adds.find(x=>x[1]===v);if(!a)return;a[4]==='m'?mo+=a[3]:once+=a[3];names.push(a[1]);});
+  $('#lines').textContent=names.length?names.join(' · '):'Choose a package to start';
+  $('#once').textContent=fmt(once);
+  $('#mo').textContent=mo?`+ ${fmt(mo)} / month`:'';
+  const full=S.plan.startsWith('Pay in full');
+  let line='';
+  if(once){
+    if(full)line=`<span class="tot-full">You pay <b>${fmt(once*0.95)}</b></span><span class="savepill">You save ${fmt(once*0.05)}</span>`;
+    else if(S.plan.startsWith('50'))line=`<b>${fmt(once/2)}</b> to start, ${fmt(once/2)} at launch.`;
+    else line=`<b>${fmt(once/3)}</b> to start, then ${fmt(once/3)} for 2 more months.`;
+    if(mo)line+=`<span style="font-size:13px;color:#9FB3A6">Monthly extras start when that work begins</span>`;
+  }
+  $('#today').innerHTML=line+(once&&!full?`<span class="savehint">Pay in full to save ${fmt(once*0.05)}</span>`:'');
+}
+
+const status=t=>$('#save').textContent=t;
+let timer=null;
+function save(){clearTimeout(timer);status('Saving…');timer=setTimeout(async()=>{try{localStorage.setItem('sl-pricing',JSON.stringify(S));}catch(e){}
+  status('');},500);}
+try{Object.assign(S,JSON.parse(localStorage.getItem('sl-pricing')||'{}'));}catch(e){}
+if(!plans.includes(S.plan))S.plan=plans[0];
+render();
+
+const sendBtn=document.getElementById('send');
+function updSend(){const b=document.getElementById('send');if(b)b.disabled=!S.tier;}
+sendBtn.addEventListener('click',()=>{
+  let once=0,mo=0;const t=tiers.find(x=>x[0]===S.tier);if(t)once+=t[1];
+  const extras=S.addons.map(v=>{const a=adds.find(x=>x[1]===v);if(!a)return null;a[4]==='m'?mo+=a[3]:once+=a[3];return `- ${a[1]} (${fmt(a[3])}${a[4]==='m'?'/month':''})`}).filter(Boolean);
+  const full=S.plan.startsWith('Pay in full');
+  const msg=[`Hi Bastien, here are our choices:`,``,`Package: ${S.tier} (${fmt(t?t[1]:0)})`,extras.length?`Extras:\n${extras.join('\n')}`:`Extras: none`,``,`Payment: ${S.plan}`,`One-off total: ${fmt(once)}${full?` (pay in full: ${fmt(once*0.95)}, saving ${fmt(once*0.05)})`:''}`,mo?`Monthly: ${fmt(mo)}/month`:''].filter(x=>x!=='').join('\n');
+  window.open('https://wa.me/61451604063?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+updSend();
+}
+</script>
+</body>
+</html>
