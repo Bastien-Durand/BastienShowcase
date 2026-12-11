@@ -127,13 +127,13 @@ body{padding-bottom:280px}
 </header>
 
 <main>
-  <section><div class="wrap">
+  <section data-sec="packages"><div class="wrap">
     <h2>Packages</h2>
     <p class="sub">Every package includes your Google Business Profile, analytics and an enquiry form that asks budget, timeframe and property details.</p>
     <div class="tiers" id="tiers"></div>
   </div></section>
 
-  <section style="background:#E9EEE7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <section data-sec="extras" style="background:#E9EEE7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
     <h2>Add <b>extras</b></h2>
     <p class="sub">Optional. Tap to add or remove. Monthly extras can be cancelled with 30 days' notice.</p>
     <div class="adds" id="adds"></div>
@@ -172,13 +172,34 @@ const adds=[
 const plans=['Pay in full','50 / 50','3 payments'];const planSub=['Save 5%','Half now, half at launch','Monthly instalments'];
 const S={tier:'',addons:[],plan:plans[0]};
 
+/* ---- Click tracking: kept in this browser, sent with the WhatsApp message ---- */
+const T0=Date.now();
+const LOGKEY='sl-activity';
+let A={visits:0,first:'',events:[]};
+try{A=Object.assign(A,JSON.parse(localStorage.getItem(LOGKEY)||'{}'));}catch(e){}
+A.visits=(A.visits||0)+1;if(!A.first)A.first=new Date().toISOString();
+const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});};
+function track(what,data){
+  A.events.push({at:stamp(),v:A.visits,what});
+  if(A.events.length>200)A.events=A.events.slice(-200);
+  try{localStorage.setItem(LOGKEY,JSON.stringify(A));}catch(e){}
+  window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:'proposal_click',label:what},data||{}));
+  if(typeof window.gtag==='function')window.gtag('event','proposal_click',Object.assign({label:what},data||{}));
+}
+track('Opened the page'+(A.visits>1?` (visit ${A.visits})`:''));
+const seen=new Set();
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const n=e.target.dataset.sec;if(e.isIntersecting&&!seen.has(n)){seen.add(n);track('Scrolled to '+n);}}),{threshold:.4});
+  setTimeout(()=>document.querySelectorAll('[data-sec]').forEach(el=>io.observe(el)),0);
+}
+
 $('#tiers').innerHTML=tiers.map(t=>`<button class="tier" data-t="${t[0]}">${t[3]?`<span class="badge">${t[3]}</span>`:''}<span class="nm">${t[0]}</span><span class="pr">${fmt(t[1])}</span><span class="tag">${t[2]}</span><ul>${t[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="pick">Choose ${t[0]}</span></button>`).join('');
 $('#adds').innerHTML=adds.map(a=>`<button class="add" data-a="${esc(a[1])}"><div class="ico" aria-hidden="true"><svg><use href="#i-${a[0]}"/></svg></div><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div><i aria-hidden="true"></i><em class="price">${fmt(a[3])}<small>${a[4]==='m'?'per month':'one-off'}</small></em>${a[5]?'<span class="rec">Recommended</span>':''}</button>`).join('');
 $('#plans').innerHTML='<div class="plabel">How would you like to pay?</div><div class="prow">'+plans.map((p,i)=>`<button class="plan${i?'':' best'}" data-p="${p}"><b>${p}</b><small>${planSub[i]}</small></button>`).join('')+'</div>';
 
-$('#tiers').addEventListener('click',e=>{const b=e.target.closest('.tier');if(!b)return;S.tier=S.tier===b.dataset.t?'':b.dataset.t;render();save();});
-$('#adds').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const v=b.dataset.a;S.addons=S.addons.includes(v)?S.addons.filter(x=>x!==v):[...S.addons,v];render();save();});
-$('#plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;S.plan=b.dataset.p;render();save();});
+$('#tiers').addEventListener('click',e=>{const b=e.target.closest('.tier');if(!b)return;const off=S.tier===b.dataset.t;S.tier=off?'':b.dataset.t;track((off?'Unselected ':'Chose ')+b.dataset.t,{type:'package',item:b.dataset.t,on:!off});render();save();});
+$('#adds').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const v=b.dataset.a;const off=S.addons.includes(v);S.addons=off?S.addons.filter(x=>x!==v):[...S.addons,v];track((off?'Removed ':'Added ')+v,{type:'extra',item:v,on:!off});render();save();});
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;if(S.plan!==b.dataset.p)track('Payment: '+b.dataset.p,{type:'payment',item:b.dataset.p});S.plan=b.dataset.p;render();save();});
 
 function render(){
   if(typeof updSend==='function')updSend();
@@ -216,7 +237,14 @@ sendBtn.addEventListener('click',()=>{
   let once=0,mo=0;const t=tiers.find(x=>x[0]===S.tier);if(t)once+=t[1];
   const extras=S.addons.map(v=>{const a=adds.find(x=>x[1]===v);if(!a)return null;a[4]==='m'?mo+=a[3]:once+=a[3];return `- ${a[1]} (${fmt(a[3])}${a[4]==='m'?'/month':''})`}).filter(Boolean);
   const full=S.plan.startsWith('Pay in full');
-  const msg=[`Hi Bastien, here are our choices:`,``,`Package: ${S.tier} (${fmt(t?t[1]:0)})`,extras.length?`Extras:\n${extras.join('\n')}`:`Extras: none`,``,`Payment: ${S.plan}`,`One-off total: ${fmt(once)}${full?` (pay in full: ${fmt(once*0.95)}, saving ${fmt(once*0.05)})`:''}`,mo?`Monthly: ${fmt(mo)}/month`:''].filter(x=>x!=='').join('\n');
+  track('Pressed send',{type:'submit',item:S.tier});
+  const ev=A.events;
+  const looked=[...new Set(ev.filter(x=>/^Chose /.test(x.what)).map(x=>x.what.slice(6)))];
+  const dropped=[...new Set(ev.filter(x=>/^Removed /.test(x.what)).map(x=>x.what.slice(8)))].filter(x=>!S.addons.includes(x));
+  const mins=Math.max(1,Math.round((Date.now()-T0)/60000));
+  const tl=ev.filter(x=>!/^Scrolled/.test(x.what)).slice(-20).map(x=>`${x.at}  ${x.what}`);
+  const activity=[`--- What you looked at ---`,`Visits: ${A.visits} (first ${new Date(A.first).toLocaleDateString('en-AU',{day:'numeric',month:'short'})})`,`This visit: about ${mins} min, ${ev.filter(x=>x.v===A.visits&&!/^(Opened|Scrolled)/.test(x.what)).length} taps`,`Packages tried: ${looked.join(' → ')||'none'}`,dropped.length?`Extras added then removed: ${dropped.join(', ')}`:'',`Seen: ${[...seen].join(', ')||'top only'}`,``,`Timeline:`,...tl].filter(x=>x!=='').join('\n');
+  const msg=[`Hi Bastien, here are our choices:`,``,`Package: ${S.tier} (${fmt(t?t[1]:0)})`,extras.length?`Extras:\n${extras.join('\n')}`:`Extras: none`,``,`Payment: ${S.plan}`,`One-off total: ${fmt(once)}${full?` (pay in full: ${fmt(once*0.95)}, saving ${fmt(once*0.05)})`:''}`,mo?`Monthly: ${fmt(mo)}/month`:''].filter(x=>x!=='').join('\n')+'\n\n'+activity;
   window.open('https://wa.me/61451604063?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 updSend();
