@@ -198,7 +198,7 @@ h3{font-weight:600;font-size:18px;margin:28px 0 12px}
   </div>
   <div class="plans" id="plans"></div>
   <div class="today" id="today"></div>
-  <div class="sendrow"><button class="send" id="send" disabled>Send my choices to Bastien</button><div class="alt" id="alt"><a href="#" id="wa">Prefer WhatsApp? Send it there instead</a></div></div>
+  <div class="sendrow"><button class="send" id="send" disabled>Send my choices on WhatsApp</button><div class="alt" id="alt">No WhatsApp? <a href="#" id="cp">Copy my choices</a> or <a href="#" id="em">email them</a></div></div>
 </div></div>
 
 <script>
@@ -283,7 +283,7 @@ if(!plans.includes(S.plan))S.plan=plans[0];
 render();
 
 const sendBtn=document.getElementById('send');
-function updSend(){const b=document.getElementById('send');if(!b)return;b.disabled=!S.tier;if(sent){sent=false;b.textContent='Send my updated choices';}}
+function updSend(){const b=document.getElementById('send');if(!b)return;b.disabled=!S.tier;}
 function buildMsg(){
   let once=0,mo=0;const t=tiers.find(x=>x[0]===S.tier);if(t)once+=t[1];
   const extras=S.addons.map(v=>{const a=adds.find(x=>x[1]===v);if(!a)return null;a[4]==='m'?mo+=a[3]:once+=a[3];return `- ${a[1]} (${fmt(a[3])}${a[4]==='m'?'/month':''})`}).filter(Boolean);
@@ -300,23 +300,15 @@ function buildMsg(){
 }
 const openWA=m=>window.open('https://wa.me/61451604063?text='+encodeURIComponent(m),'_blank','noopener');
 var sent=false;
-sendBtn.addEventListener('click',async()=>{
-  if(sent||!S.tier||sendBtn.onclick)return;
-  const msg=buildMsg();
-  sendBtn.disabled=true;sendBtn.textContent='Sending…';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/bastien.web3@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:`Sarah & Louie chose ${S.tier}`,_template:'box',_captcha:'false',message:msg})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
-    sent=true;sendBtn.textContent='✓ Sent! Bastien will be in touch';
-    document.getElementById('alt').innerHTML='<b>Got it.</b> Want to add a note? <a href="#" id="wa">Message me on WhatsApp</a>';
-  }catch(e){
-    sendBtn.disabled=false;
-    sendBtn.textContent='Tap to send on WhatsApp';sendBtn.onclick=()=>{track('Sent on WhatsApp',{type:'submit'});openWA(buildMsg());};document.getElementById('alt').innerHTML='';
-  }
+sendBtn.addEventListener('click',()=>{if(!S.tier)return;track('Sent on WhatsApp',{type:'submit'});openWA(buildMsg());});
+document.getElementById('alt').addEventListener('click',async e=>{
+  const id=e.target.id;if(id!=='cp'&&id!=='em')return;e.preventDefault();
+  if(!S.tier){document.getElementById('alt').firstChild.textContent='Choose a package first. ';return;}
+  const m=buildMsg();
+  if(id==='em'){track('Sent by email',{type:'submit'});location.href='mailto:bastien.web3@gmail.com?subject='+encodeURIComponent('Sarah & Louie chose '+S.tier)+'&body='+encodeURIComponent(m);return;}
+  track('Copied choices',{type:'submit'});
+  try{await navigator.clipboard.writeText(m);e.target.textContent='Copied! Paste it to bastien.web3@gmail.com';}catch(_){e.target.textContent='Copy blocked. Use email instead';}
 });
-document.getElementById('alt').addEventListener('click',e=>{if(e.target.id!=='wa')return;e.preventDefault();if(!S.tier)return;track('Sent on WhatsApp',{type:'submit'});openWA(buildMsg());});
 updSend();
 }
 </script>
