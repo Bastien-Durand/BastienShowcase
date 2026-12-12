@@ -107,7 +107,7 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .send:disabled{opacity:.4;cursor:not-allowed}
 body{padding-bottom:280px}
 @media(max-width:860px){body{padding-bottom:330px}}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .hc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
 .hc .n{font-family:'Geist Mono',monospace;font-size:12px;color:var(--green)}
 .hc b{display:block;font-weight:600;font-size:17px;margin:6px 0 4px}
@@ -154,11 +154,12 @@ h3{font-weight:600;font-size:18px;margin:28px 0 12px}
   </div></section>
   <section data-sec="how we'll work"><div class="wrap">
     <h2>How we'll <b>work</b></h2>
-    <p class="sub">Three conversations at the start, then I build. You get one update a week and stay in control of every sign-off.</p>
+    <p class="sub">Three conversations to learn your business, then a design review before I build. You get one update a week and sign off every stage.</p>
     <div class="how">
       <div class="hc"><span class="n">01 · Together · about 90 min</span><b>Business meeting</b><p>How you work as a team, your history, and the stories behind your best projects.</p></div>
       <div class="hc"><span class="n">02 · Louie · about 60 min</span><b>Louie's interview</b><p>His specialties, how he builds, the problems he solves on site, and the numbers behind each job.</p></div>
       <div class="hc"><span class="n">03 · Sarah · about 60 min</span><b>Sarah's interview</b><p>Her design approach, materials and finishes, and the decisions that add value to a property.</p></div>
+      <div class="hc"><span class="n">04 · Together · design review</span><b>Your brand and website samples</b><p>I build a few sample directions for your website, plus your logo and colours in Premium, in the muted, modern and minimal property look you described. We review them together, you pick one, and I build from it.</p></div>
     </div>
     <h3>Each week</h3>
     <ul class="rules">
@@ -203,8 +204,8 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const tiers=[
- ['Starter',1500,'A strong first home online','',['Delivered in 12 weeks','Website with your 5 best projects','Before/after drag sliders','Google Business Profile set-up','Analytics and enquiry form']],
- ['Growth',3900,'Found across your suburbs','',['Delivered in 8 weeks','Everything in Starter','All ~30 projects as case studies','Suburb and service pages','Built for Google and AI search','Domain and business email set up']],
+ ['Starter',1500,'A strong first home online','',['Delivered in 12 weeks','5 core pages: Home, About, Team, Projects and Contact','A projects gallery and one before/after slider','Google Business Profile set-up','Analytics and enquiry form']],
+ ['Growth',3900,'Found across your suburbs','',['Delivered in 8 weeks','Everything in Starter','All ~30 projects, each with its own page and before/after sliders','Pages for Alexandria, surrounding suburbs and each service','Built for Google and AI search','Domain and business email set up']],
  ['Premium',9950,'Your full brand and growth, done for you','Recommended for you',['Delivered in 4 weeks, our fastest','Priority access and direct contact with me','A free "second opinion" renovation audit you can offer anyone, with its own page and booking form','Everything in Growth','Customer research and discovery, with one-on-one interviews with you both','Brand: logo, colours, type, design system','12-month digital growth strategy','A page for each of you, plus 24 AI search pages, published weekly','Google review strategy and awards listed','Facebook, Instagram, LinkedIn set up + 4 weeks of posts','LinkedIn profiles rewritten for you both','2 monthly reports and a results review']]
 ];
 const adds=[
