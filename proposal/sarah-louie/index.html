@@ -103,6 +103,9 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .savepill::before{content:"✓"}
 .savehint{display:inline-flex;align-items:center;border:1.5px solid var(--mint);color:var(--mint);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px}
 .sendrow{grid-column:1/-1}
+.alt{text-align:center;margin-top:8px;font-size:13px}
+.alt a{color:#9FB3A6}
+.alt b{color:var(--mint)}
 .send{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--mint);color:var(--deep);font:700 16px Geist,sans-serif;cursor:pointer}
 .send:disabled{opacity:.4;cursor:not-allowed}
 body{padding-bottom:280px}
@@ -195,7 +198,7 @@ h3{font-weight:600;font-size:18px;margin:28px 0 12px}
   </div>
   <div class="plans" id="plans"></div>
   <div class="today" id="today"></div>
-  <div class="sendrow"><button class="send" id="send" disabled>Send my choices on WhatsApp</button></div>
+  <div class="sendrow"><button class="send" id="send" disabled>Send my choices to Bastien</button><div class="alt" id="alt"><a href="#" id="wa">Prefer WhatsApp? Send it there instead</a></div></div>
 </div></div>
 
 <script>
@@ -280,8 +283,8 @@ if(!plans.includes(S.plan))S.plan=plans[0];
 render();
 
 const sendBtn=document.getElementById('send');
-function updSend(){const b=document.getElementById('send');if(b)b.disabled=!S.tier;}
-sendBtn.addEventListener('click',()=>{
+function updSend(){const b=document.getElementById('send');if(!b)return;b.disabled=!S.tier;if(sent){sent=false;b.textContent='Send my updated choices';}}
+function buildMsg(){
   let once=0,mo=0;const t=tiers.find(x=>x[0]===S.tier);if(t)once+=t[1];
   const extras=S.addons.map(v=>{const a=adds.find(x=>x[1]===v);if(!a)return null;a[4]==='m'?mo+=a[3]:once+=a[3];return `- ${a[1]} (${fmt(a[3])}${a[4]==='m'?'/month':''})`}).filter(Boolean);
   const full=S.plan.startsWith('Pay in full');
@@ -293,8 +296,27 @@ sendBtn.addEventListener('click',()=>{
   const tl=ev.filter(x=>!/^Scrolled/.test(x.what)).slice(-20).map(x=>`${x.at}  ${x.what}`);
   const activity=[`--- What you looked at ---`,`Visits: ${A.visits} (first ${new Date(A.first).toLocaleDateString('en-AU',{day:'numeric',month:'short'})})`,`This visit: about ${mins} min, ${ev.filter(x=>x.v===A.visits&&!/^(Opened|Scrolled)/.test(x.what)).length} taps`,`Packages tried: ${looked.join(' → ')||'none'}`,dropped.length?`Extras added then removed: ${dropped.join(', ')}`:'',`Seen: ${[...seen].join(', ')||'top only'}`,``,`Timeline:`,...tl].filter(x=>x!=='').join('\n');
   const msg=[`Hi Bastien, here are our choices:`,``,`Package: ${S.tier} (${fmt(t?t[1]:0)})`,extras.length?`Extras:\n${extras.join('\n')}`:`Extras: none`,``,`Payment: ${S.plan}`,`One-off total: ${fmt(once)}${full?` (pay in full: ${fmt(once*0.95)}, saving ${fmt(once*0.05)})`:''}`,mo?`Monthly: ${fmt(mo)}/month`:''].filter(x=>x!=='').join('\n')+'\n\n'+activity;
-  window.open('https://wa.me/61451604063?text='+encodeURIComponent(msg),'_blank','noopener');
+  return msg;
+}
+const openWA=m=>window.open('https://wa.me/61451604063?text='+encodeURIComponent(m),'_blank','noopener');
+var sent=false;
+sendBtn.addEventListener('click',async()=>{
+  if(sent||!S.tier)return;
+  const msg=buildMsg();
+  sendBtn.disabled=true;sendBtn.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/bastien.web3@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:`Sarah & Louie chose ${S.tier}`,_template:'box',_captcha:'false',message:msg})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
+    sent=true;sendBtn.textContent='✓ Sent! Bastien will be in touch';
+    document.getElementById('alt').innerHTML='<b>Got it.</b> Want to add a note? <a href="#" id="wa">Message me on WhatsApp</a>';
+  }catch(e){
+    sendBtn.disabled=false;sendBtn.textContent='Send my choices to Bastien';
+    document.getElementById('alt').innerHTML='That didn\'t go through. <a href="#" id="wa">Send it on WhatsApp instead</a>';
+  }
 });
+document.getElementById('alt').addEventListener('click',e=>{if(e.target.id!=='wa')return;e.preventDefault();if(!S.tier)return;track('Sent on WhatsApp',{type:'submit'});openWA(buildMsg());});
 updSend();
 }
 </script>
