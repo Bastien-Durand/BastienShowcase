@@ -107,6 +107,19 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .send:disabled{opacity:.4;cursor:not-allowed}
 body{padding-bottom:280px}
 @media(max-width:860px){body{padding-bottom:330px}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.hc .n{font-family:'Geist Mono',monospace;font-size:12px;color:var(--green)}
+.hc b{display:block;font-weight:600;font-size:17px;margin:6px 0 4px}
+.hc p{margin:0;font-size:14px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rules li::before{content:"✓";color:var(--green);font-weight:700}
+.need{columns:2;column-gap:28px;margin:0;padding:0;list-style:none}
+.need li{break-inside:avoid;font-size:15px;padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--line)}
+.need li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:14px;border:2px solid var(--green);border-radius:4px}
+h3{font-weight:600;font-size:18px;margin:28px 0 12px}
+@media(max-width:860px){.how,.rules{grid-template-columns:minmax(0,1fr)}.need{columns:1}}
 </style>
 </head>
 <body>
@@ -139,6 +152,39 @@ body{padding-bottom:280px}
     <p class="sub">Optional. Tap to add or remove. Monthly extras can be cancelled with 30 days' notice.</p>
     <div class="adds" id="adds"></div>
   </div></section>
+  <section data-sec="how we'll work"><div class="wrap">
+    <h2>How we'll <b>work</b></h2>
+    <p class="sub">Three conversations at the start, then I build. You get one update a week and stay in control of every sign-off.</p>
+    <div class="how">
+      <div class="hc"><span class="n">01 · Together · about 90 min</span><b>Business meeting</b><p>How you work as a team, your history, and the stories behind your best projects.</p></div>
+      <div class="hc"><span class="n">02 · Louie · about 60 min</span><b>Louie's interview</b><p>His specialties, how he builds, the problems he solves on site, and the numbers behind each job.</p></div>
+      <div class="hc"><span class="n">03 · Sarah · about 60 min</span><b>Sarah's interview</b><p>Her design approach, materials and finishes, and the decisions that add value to a property.</p></div>
+    </div>
+    <h3>Each week</h3>
+    <ul class="rules">
+      <li>Friday: a written update on what's done and what's next</li>
+      <li>By Monday: one combined list of changes from you both</li>
+      <li>Two rounds of changes for your brand and two for your website</li>
+      <li>One final check before launch to fix anything that isn't right</li>
+      <li>Fixing facts, like a size, date or price, never counts as a round</li>
+      <li>No reply by Monday means that stage is approved</li>
+      <li>New ideas after sign-off get a quick quote before any work starts</li>
+      <li>Urgent issues go to WhatsApp. Everything else waits for the weekly list</li>
+    </ul>
+    <h3>What I need from you</h3>
+    <p class="sub">Everything in one shared folder, one sub-folder per property.</p>
+    <ul class="need">
+      <li>Before, during and after photos and videos</li>
+      <li>Address and property type</li>
+      <li>Size before and after: m², rooms, ceiling heights, any extension or lift</li>
+      <li>Materials, finishes, colours and key tools or methods</li>
+      <li>Expected time vs actual time to finish</li>
+      <li>Renovation cost</li>
+      <li>Purchase and sale price, or valuation, where you sold or revalued</li>
+      <li>Problems you hit and how you solved them</li>
+      <li>Permission from past homeowners to show their home</li>
+    </ul>
+  </div></section>
 </main>
 
 <div class="bar" aria-live="polite"><div class="wrap">
@@ -159,7 +205,7 @@ const fmt=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-AU',{minimumFraction
 const tiers=[
  ['Starter',1500,'A strong first home online','',['Delivered in 12 weeks','Website with your 5 best projects','Before/after drag sliders','Google Business Profile set-up','Analytics and enquiry form']],
  ['Growth',3900,'Found across your suburbs','',['Delivered in 8 weeks','Everything in Starter','All ~30 projects as case studies','Suburb and service pages','Built for Google and AI search','Domain and business email set up']],
- ['Premium',9950,'Your full brand and growth, done for you','Recommended for you',['Delivered in 4 weeks, our fastest','Priority access and direct contact with me','Everything in Growth','Customer research and discovery, with one-on-one interviews with you both','Brand: logo, colours, type, design system','12-month digital growth strategy','A page for each of you, plus 24 AI search pages, published weekly','Google review strategy and awards listed','Facebook, Instagram, LinkedIn set up + 4 weeks of posts','LinkedIn profiles rewritten for you both','2 monthly reports and a results review']]
+ ['Premium',9950,'Your full brand and growth, done for you','Recommended for you',['Delivered in 4 weeks, our fastest','Priority access and direct contact with me','A free "second opinion" renovation audit you can offer anyone, with its own page and booking form','Everything in Growth','Customer research and discovery, with one-on-one interviews with you both','Brand: logo, colours, type, design system','12-month digital growth strategy','A page for each of you, plus 24 AI search pages, published weekly','Google review strategy and awards listed','Facebook, Instagram, LinkedIn set up + 4 weeks of posts','LinkedIn profiles rewritten for you both','2 monthly reports and a results review']]
 ];
 const adds=[
  ['shield','Website care plan','Hosting, security, backups, small edits and your monthly report',149,'m',1],
