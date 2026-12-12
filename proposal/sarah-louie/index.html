@@ -301,7 +301,7 @@ function buildMsg(){
 const openWA=m=>window.open('https://wa.me/61451604063?text='+encodeURIComponent(m),'_blank','noopener');
 var sent=false;
 sendBtn.addEventListener('click',async()=>{
-  if(sent||!S.tier)return;
+  if(sent||!S.tier||sendBtn.onclick)return;
   const msg=buildMsg();
   sendBtn.disabled=true;sendBtn.textContent='Sending…';
   try{
@@ -312,8 +312,8 @@ sendBtn.addEventListener('click',async()=>{
     sent=true;sendBtn.textContent='✓ Sent! Bastien will be in touch';
     document.getElementById('alt').innerHTML='<b>Got it.</b> Want to add a note? <a href="#" id="wa">Message me on WhatsApp</a>';
   }catch(e){
-    sendBtn.disabled=false;sendBtn.textContent='Send my choices to Bastien';
-    document.getElementById('alt').innerHTML='That didn\'t go through. <a href="#" id="wa">Send it on WhatsApp instead</a>';
+    sendBtn.disabled=false;
+    sendBtn.textContent='Tap to send on WhatsApp';sendBtn.onclick=()=>{track('Sent on WhatsApp',{type:'submit'});openWA(buildMsg());};document.getElementById('alt').innerHTML='';
   }
 });
 document.getElementById('alt').addEventListener('click',e=>{if(e.target.id!=='wa')return;e.preventDefault();if(!S.tier)return;track('Sent on WhatsApp',{type:'submit'});openWA(buildMsg());});
