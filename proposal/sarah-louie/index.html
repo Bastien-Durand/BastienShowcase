@@ -41,6 +41,7 @@ h2 b{font-weight:600}
 .tier .tag{font-size:15px;font-weight:500}
 .tier ul{list-style:none;margin:4px 0 0;padding:0;font-size:14px;color:var(--mute)}
 .tier li{display:flex;gap:8px;padding:4px 0}
+.tier li:first-child{color:var(--ink);font-weight:600}
 .tier li::before{content:"✓";color:var(--green);font-weight:700}
 .tier .pick{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:1.5px solid var(--deep);font-weight:500}
 .tier.on .pick{background:var(--deep);color:#fff}
@@ -156,9 +157,9 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const tiers=[
- ['Starter',1500,'A strong first home online','',['Website with your 5 best projects','Before/after drag sliders','Google Business Profile set-up','Analytics and enquiry form']],
- ['Growth',3900,'Found across your suburbs','',['Everything in Starter','All ~30 projects as case studies','Suburb and service pages','Built for Google and AI search','Domain and business email set up']],
- ['Premium',9950,'Your full brand and growth, done for you in 8 weeks','Recommended for you',['Everything in Growth','Customer research and discovery, with one-on-one interviews with you both','Brand: logo, colours, type, design system','12-month digital growth strategy','A page for each of you, plus 24 AI search pages, published weekly','Google review strategy and awards listed','Facebook, Instagram, LinkedIn set up + 4 weeks of posts','LinkedIn profiles rewritten for you both','2 monthly reports and a results review']]
+ ['Starter',1500,'A strong first home online','',['Delivered in 12 weeks','Website with your 5 best projects','Before/after drag sliders','Google Business Profile set-up','Analytics and enquiry form']],
+ ['Growth',3900,'Found across your suburbs','',['Delivered in 8 weeks','Everything in Starter','All ~30 projects as case studies','Suburb and service pages','Built for Google and AI search','Domain and business email set up']],
+ ['Premium',9950,'Your full brand and growth, done for you','Recommended for you',['Delivered in 4 weeks, our fastest','Priority access and direct contact with me','Everything in Growth','Customer research and discovery, with one-on-one interviews with you both','Brand: logo, colours, type, design system','12-month digital growth strategy','A page for each of you, plus 24 AI search pages, published weekly','Google review strategy and awards listed','Facebook, Instagram, LinkedIn set up + 4 weeks of posts','LinkedIn profiles rewritten for you both','2 monthly reports and a results review']]
 ];
 const adds=[
  ['shield','Website care plan','Hosting, security, backups, small edits and your monthly report',149,'m',1],
