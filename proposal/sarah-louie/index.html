@@ -123,6 +123,28 @@ body{padding-bottom:280px}
 .need li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:14px;border:2px solid var(--green);border-radius:4px}
 h3{font-weight:600;font-size:18px;margin:28px 0 12px}
 @media(max-width:860px){.how,.rules{grid-template-columns:minmax(0,1fr)}.need{columns:1}}
+/* Compact price banner: ~10% smaller text and buttons, tighter spacing */
+.bar .wrap{gap:12px 16px;padding-block:11px}
+.lines{font-size:12.5px;max-height:50px}
+.tot{margin-top:2px}
+.tot b{font-size:clamp(22px,3.6vw,30px)}
+.tot small{font-size:12px}
+.tot .mo{font-size:16px}
+.plabel{font-size:12px;margin-bottom:6px}
+.prow{gap:7px}
+.plan{min-height:46px;padding:6px 6px !important;font-size:12.5px}
+.plan b{font-size:12.5px}
+.plan small{font-size:10.5px}
+.today{font-size:12.5px;padding-top:8px;gap:8px 12px}
+.tot-full{font-size:14.5px}
+.tot-full b{font-size:18px}
+.savepill{font-size:14.5px;padding:5px 14px}
+.savehint{font-size:12.5px;padding:4px 11px}
+.send{min-height:44px;font-size:14.5px}
+.alt{font-size:12px;margin-top:5px}
+body{padding-bottom:235px}
+@media(max-width:860px){body{padding-bottom:285px}}
+@media(max-width:480px){.plan b{font-size:12px}.plan small{font-size:10px}}
 </style>
 </head>
 <body>
